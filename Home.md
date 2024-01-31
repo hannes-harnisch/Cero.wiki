@@ -88,31 +88,31 @@ Built-in types whose values only exist at compile-time and can only be directly 
 Unless noted otherwise, operators marked as built-in for some category of types will also be built-in for vectors of such types.
 |Name|Syntax|Built-in for|Notes|
 |---|---|---|---|
-|Assignment|`a=b`|all built-in types|Not overloadable.|
-|Addition|`a+b`<br>`a+=b`|integers, floats, `^[]T`|May cause overflow for integers.|
-|Subtraction|`a-b`<br>`a-=b`|integers, floats, `^[]T`|May cause overflow for integers.|
+|Assignment|`a = b`|all built-in types|Not overloadable.|
+|Addition|`a + b`<br>`a += b`|integers, floats, `^[]T`|May cause overflow for integers.|
+|Subtraction|`a - b`<br>`a -= b`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Negation|`-a`|signed integers, floats|May cause overflow for integers.|
-|Multiplication|`a*b`<br>`a*=b`|integers, floats|May cause overflow for integers.|
-|Division|`a/b`<br>`a/=b`|integers, floats|May cause overflow for signed integers.<br>May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
-|Remainder|`a%b`<br>`a%=b`|integers, floats|May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
+|Multiplication|`a * b`<br>`a *= b`|integers, floats|May cause overflow for integers.|
+|Division|`a / b`<br>`a /= b`|integers, floats|May cause overflow for signed integers.<br>May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
+|Remainder|`a % b`<br>`a %= b`|integers, floats|May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
 |Pre-increment|`++a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Pre-decrement|`--a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Post-increment|`a++`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Post-decrement|`a--`|integers, floats, `^[]T`|May cause overflow for integers.|
-|Bitwise AND|`a&b`<br>`a&=b`|integers, `bool`||
-|Bitwise OR|`a\|b`<br>`a\|=b`|integers, `bool`||
-|XOR|`a~b`<br>`a~=b`|integers, `bool`||
+|Bitwise AND|`a & b`<br>`a &= b`|integers, `bool`||
+|Bitwise OR|`a \| b`<br>`a \|= b`|integers, `bool`||
+|XOR|`a ~ b`<br>`a ~= b`|integers, `bool`||
 |NOT|`~a`|integers, `bool`||
-|Left shift|`a<<b`<br>`a<<=b`|integers||
-|Right shift|`a>>b`<br>`a>>=b`|integers||
-|Logical AND|`a&&b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
-|Logical OR|`a\|\|b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
-|Equal|`a==b`|all built-in types|Always returns `bool`.|
-|Not equal|`a!=b`|all built-in types|Always returns `bool`.|
-|Less than|`a<b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Less than or equal|`a<=b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Greater than|`a>b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Greater than or equal|`a>=b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Left shift|`a << b`<br>`a <<= b`|integers||
+|Right shift|`a >> b`<br>`a >>= b`|integers||
+|Logical AND|`a && b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
+|Logical OR|`a \|\| b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
+|Equal|`a == b`|all built-in types|Always returns `bool`.|
+|Not equal|`a != b`|all built-in types|Always returns `bool`.|
+|Less than|`a < b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Less than or equal|`a <= b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Greater than|`a > b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Greater than or equal|`a >= b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
 |Address of|`&a`|all non-constant types, functions|Not overloadable.|
 |Dereference|`a^`|pointers||
 |Function call|`a(b)`|functions||
@@ -158,12 +158,12 @@ Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`
 <td>3</td>
 <td>
 
-Multiplicative<br>`a*b` `a/b` `a%b`
+Multiplicative<br>`a * b` `a / b` `a % b`
 
 </td>
 <td rowspan=2>
 
-Bitwise<br>`a&b` `a|b` `a~b`<br>`a<<b` `a>>b`
+Bitwise<br>`a & b` `a | b` `a ~ b`<br>`a << b` `a >> b`
 
 </td>
 <td rowspan=2>left</td>
@@ -173,7 +173,7 @@ Bitwise<br>`a&b` `a|b` `a~b`<br>`a<<b` `a>>b`
 <td>4</td>
 <td>
 
-Additive<br>`a+b` `a-b`
+Additive<br>`a + b` `a - b`
 
 </td>
 </tr>
@@ -181,7 +181,7 @@ Additive<br>`a+b` `a-b`
 <td>5</td>
 <td colspan=2>
 
-Comparison<br>`a==b` `a!=b`<br>`a<b` `a<=b`<br>`a>b` `a>=b`
+Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a >= b`
 
 </td>
 <td>none (see below)</td>
@@ -191,7 +191,7 @@ Comparison<br>`a==b` `a!=b`<br>`a<b` `a<=b`<br>`a>b` `a>=b`
 <td>6</td>
 <td colspan=2>
 
-Logical<br>`a&&b` `a||b`
+Logical<br>`a && b` `a || b`
 
 </td>
 <td>left</td>
@@ -201,7 +201,7 @@ Logical<br>`a&&b` `a||b`
 <td>7</td>
 <td colspan=2>
 
-Assignment<br>`a=b`<br>`a+=b` `a-=b`<br>`a*=b` `a/=b` `a%=b`<br>`a&=b` `a|=b` `a~=b`<br>`a<<=b` `a>>=b`
+Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a %= b`<br>`a &= b` `a |= b` `a ~= b`<br>`a <<= b` `a >>= b`
 
 </td>
 <td>right</td>
