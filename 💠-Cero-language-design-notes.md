@@ -1,11 +1,9 @@
-# 💠 Cero language design notes
-
-## Built-in types
+# Built-in types
 All built-in types are distinct types, and not aliases of other built-in types. They are always accessible as global names, but are not keywords.
 
-### Integer types
+## Integer types
 
-#### Unsigned integer types
+### Unsigned integer types
 |Types|Notes|
 |---|---|
 |`uint8`|unsigned 8-bit integer|
@@ -16,7 +14,7 @@ All built-in types are distinct types, and not aliases of other built-in types. 
 |`uintptr`|unsigned pointer-sized integer|
 |`usize`|unsigned integer for memory amounts, array indexing and object sizes; analogue of `size_t` in C and C++|
 
-#### Signed integer types
+### Signed integer types
 All of these use two's complement.
 |Types|Notes|
 |---|---|
@@ -28,7 +26,7 @@ All of these use two's complement.
 |`intptr`|signed pointer-sized integer|
 |`isize`|signed integer for memory offsets, pointer differences and array indexing with negative values; analogue of `ptrdiff_t` and `ssize_t` in C and C++|
 
-### Floating-point types
+## Floating-point types
 |Types|Notes|
 |---|---|
 |`float16`|IEEE 754 binary16 format (5 exponent bits, 10 fraction bits)|
@@ -39,15 +37,15 @@ All of these use two's complement.
 |`xfloat80`|x86 80-bit extended format (hardware support on x87)|
 |`dfloat128`|double-double arithmetic (hardware support on PowerPC)|
 
-### Array types
-### Vector types
-### Pointer types
-### `bool`
+## Array types
+## Vector types
+## Pointer types
+## `bool`
 Type representing values that can only be `false` or `true`. Its size and alignment are 1. When used as the type of a bit field, its minimum bit size is 1. Can be cast to any integer type, in which case `false` becomes 0 and `true` becomes 1.
 
 Creating a bool with any other bit pattern than `0x0` and `0x1` through the use of `memcpy` or other mechanisms is undefined behavior. Whether only the use of such a bool is undefined (and not creating one) would still have to be investigated. This UB is justified because existing C and C++ ABIs also define this behavior to be undefined.
 
-### `void`
+## `void`
 The unit type which is also the default return type of functions, indicating that it doesn't return anything. It is generally compatible with `void` from C and C++ but has none of its restrictions, so that using it in a generic context has no exceptional behavior requiring awkward workarounds. The size of `void` is zero. Objects of type `void` are useless and it's probably reasonable if constructing them outside of a generic context generates a warning.
 
 Because zero-sized types are allowed, an empty struct has a layout identical to `void`.
@@ -56,7 +54,7 @@ It is probably unnecessary to give any special semantics to `^void`. It would be
 
 It could be useful to make pointer arithmetic on `^[]void` operate in units of 1. This would prevent a potential footgun in containers using pointer arithmetic for element count computations. This has precedent and seems to work fine in practice, since pointer-to-`void` arithmetic using a unit of 1 is provided by a GNU extension for C, seemingly without issues.
 
-### `never`
+## `never`
 The bottom type that indicates that an operation never completes to produce a value. It is compatible with `[[noreturn]] void` from C and C++ for the purpose of return types. Because it is a bottom type, no objects of type `never` can ever be legally formed at runtime, which is ensured by the type system and tricking the compiler into breaking this guarantee would cause undefined behavior. However, it is still an object type and it is possible to declare variables and fields of type `never` and use it in other contexts where object declarations of otherwise normal types are accepted. They are just effectively unreachable. The representation of the `never` type is that of `void`: its size is 0 and its alignment is 1. A possible alternate name for it is `noreturn`.
 
 Function call expressions calling a `never`-returning function, `break`, `continue`, `throw` and `return` expressions have this type. Because it is the bottom type, it coerces to any other type. Expressions of this type are useful because they can be used in place of expressions where any other type would be expected, for example:
@@ -82,11 +80,9 @@ describeSomeEnumValue(SomeEnum e) -> String
 ## Constant types
 Built-in types whose values only exist at compile-time and can only be directly used as constants.
 
-###
+# User-defined types
 
-## User-defined types
-
-## Operators
+# Operators
 Unless noted otherwise, operators marked as built-in for some category of types will also be built-in for vectors of such types.
 |Name|Syntax|Built-in for|Notes|
 |---|---|---|---|
@@ -121,7 +117,7 @@ Unless noted otherwise, operators marked as built-in for some category of types 
 |Indexing|`a[b]`|arrays, vectors, `^[]T`||
 |Member access|`a.b`|all types|Not overloadable.|
 
-### Precedence
+## Precedence
 Operator precedence should be intuitive and lead to obvious behavior. Even if the table below may look complicated, none of what it specifies should be surprising, so none of it should need to be memorized.
 
 Combining operators that have no conventional precedence in mathematical notation or are otherwise ambiguous will lead to syntax errors. Those can be solved by adding parentheses to explicitly specify the intent.
@@ -231,6 +227,7 @@ Non-transitive comparison chains, such as `a < b > c`, `a == b > c` or `a != b !
 
 Additionally, if an exponentiation operator is added to the language, associating unary `-` with `**` will also be a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
 
+# Other syntax features
 ## Comments
 ### Line comments
 ```dart
@@ -264,7 +261,7 @@ main() {
 
 Might be added either as a distinct language feature or as a variant of block comments when a certain format for the comment text is used.
 
-## Undesired features
+# Undesired features
 Features that I would avoid adding to the language at all costs, in decreasing order of undesirability:
 
 * Garbage collection, because it defeats the purpose of the language, which is full control over memory and static memory management; even opt-in GC is detrimental because it splits the ecosystem (see the D language as a case study)
