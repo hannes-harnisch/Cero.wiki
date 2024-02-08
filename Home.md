@@ -67,8 +67,7 @@ killProgram(String message) -> never {
 }
 
 describeSomeEnumValue(SomeEnum e) -> String {
-    return switch e
-    {
+    return switch e {
         Value1 => { "First value" }
         Value2 => { "Second value" }
         Value3 => { "Third value" }
@@ -261,6 +260,22 @@ main() {
 ### Documentation comments
 
 Might be added either as a distinct language feature or as a variant of block comments when a certain format for the comment text is used.
+
+## Syntax alternatives
+
+It might make sense to change some parts of the syntax to these alternative designs.
+
+### Alternate built-in type names
+
+```go
+uint8   => u8          int8   => i8
+uint16  => u16         int16  => i16       float16  => f16
+uint32  => u32         int32  => i32       float32  => f32
+uint64  => u64         int64  => i64       float64  => f64
+uint128 => u128        int128 => i128      float128 => f128
+usize   => usize       isize  => isize
+uintptr => uptrsize    intptr => iptrsize
+```
 
 ## Undesired features
 Features that I would avoid adding to the language at all costs, in decreasing order of undesirability:
