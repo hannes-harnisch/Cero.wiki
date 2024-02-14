@@ -79,9 +79,48 @@ describeSomeEnumValue(SomeEnum e) -> String {
 ## Constant types
 Built-in types whose values only exist at compile-time and can only be directly used as constants.
 
-###
-
 ## User-defined types
+
+### `struct` types
+
+Structs are composed of named fields made from other types. An empty struct has size 0 and alignment 1. A struct can inherit the interface and data of another struct by declaring a field without a name, which is an easy way to reuse code:
+
+```cs
+struct Image {
+    uint32 width,
+    uint32 height,
+    ByteBuffer data
+}
+
+struct UserImage {
+    Image,
+    String userName
+}
+
+getWidth(UserImage userImage) -> uint32 {
+    return userImage.width;
+}
+```
+
+However, this will not make that struct a subtype of the other struct. To make it a subtype in addition to inheritance, name the field `this`:
+```cs
+struct Image {
+    uint32 width,
+    uint32 height,
+    ByteBuffer data
+}
+
+struct UserImage {
+    Image this,
+    String userName
+}
+
+treatAsSupertype(^UserImage userImage) -> ^Image {
+    return userImage;
+}
+```
+
+### `enum` types
 
 ## Operators
 Unless noted otherwise, operators marked as built-in for some category of types will also be built-in for vectors of such types.
