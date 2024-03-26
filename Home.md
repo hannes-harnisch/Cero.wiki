@@ -133,31 +133,31 @@ treatAsSupertype(^UserImage userImage) -> ^Image {
 Unless noted otherwise, operators marked as built-in for some category of types will also be built-in for vectors of such types.
 |Name|Syntax|Built-in for|Notes|
 |---|---|---|---|
-|Assignment|`a = b`|all built-in types|Not overloadable.|
-|Addition|`a + b`<br>`a += b`|integers, floats, `^[]T`|May cause overflow for integers.|
-|Subtraction|`a - b`<br>`a -= b`|integers, floats, `^[]T`|May cause overflow for integers.|
+|Assignment|<code>a&nbsp;=&nbsp;b</code>|all built-in types|Not overloadable.|
+|Addition|<code>a&nbsp;+&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code>|integers, floats, `^[]T`|May cause overflow for integers.|
+|Subtraction|<code>a&nbsp;-&nbsp;b</code><br><code>a&nbsp;-=&nbsp;b</code>|integers, floats, `^[]T`|May cause overflow for integers.|
 |Negation|`-a`|signed integers, floats|May cause overflow for integers.|
-|Multiplication|`a * b`<br>`a *= b`|integers, floats|May cause overflow for integers.|
-|Division|`a / b`<br>`a /= b`|integers, floats|May cause overflow for signed integers.<br>May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
-|Remainder|`a % b`<br>`a %= b`|integers, floats|May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
+|Multiplication|<code>a&nbsp;\*&nbsp;b</code><br><code>a&nbsp;\*=&nbsp;b</code>|integers, floats|May cause overflow for integers.|
+|Division|<code>a&nbsp;/&nbsp;b</code><br><code>a&nbsp;/=&nbsp;b</code>|integers, floats|May cause overflow for signed integers.<br>May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
+|Remainder|<code>a&nbsp;%&nbsp;b</code><br><code>a&nbsp;%=&nbsp;b</code>|integers, floats|May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
 |Pre-increment|`++a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Pre-decrement|`--a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Post-increment|`a++`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Post-decrement|`a--`|integers, floats, `^[]T`|May cause overflow for integers.|
-|Bitwise AND|`a & b`<br>`a &= b`|integers, `bool`||
-|Bitwise OR|`a \| b`<br>`a \|= b`|integers, `bool`||
-|XOR|`a ~ b`<br>`a ~= b`|integers, `bool`||
+|Bitwise AND|<code>a&nbsp;&&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code>|integers, `bool`||
+|Bitwise OR|<code>a&nbsp;\|&nbsp;b</code><br><code>a&nbsp;\|=&nbsp;b</code>|integers, `bool`||
+|XOR|<code>a&nbsp;\~&nbsp;b</code><br><code>a&nbsp;\~=&nbsp;b</code>|integers, `bool`||
 |NOT|`~a`|integers, `bool`||
-|Left shift|`a << b`<br>`a <<= b`|integers||
-|Right shift|`a >> b`<br>`a >>= b`|integers||
-|Logical AND|`a && b`<br>`a &&= b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
-|Logical OR|`a \|\| b`<br>`a \|\|= b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
-|Equal|`a == b`|all built-in types|Always returns `bool`.|
-|Not equal|`a != b`|all built-in types|Always returns `bool`.|
-|Less than|`a < b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Less than or equal|`a <= b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Greater than|`a > b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Greater than or equal|`a >= b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Left shift|<code>a&nbsp;<<&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code>|integers||
+|Right shift|<code>a&nbsp;>>&nbsp;b</code><br><code>a&nbsp;>>=&nbsp;b</code>|integers||
+|Logical AND|<code>a&nbsp;&&&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code>|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
+|Logical OR|<code>a&nbsp;\|\|&nbsp;b</code><br><code>a&nbsp;\|\|=&nbsp;b</code>|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
+|Equal|<code>a&nbsp;==&nbsp;b</code>|all built-in types|Always returns `bool`.|
+|Not equal|<code>a&nbsp;!=&nbsp;b</code>|all built-in types|Always returns `bool`.|
+|Less than|<code>a&nbsp;<&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Less than or equal|<code>a&nbsp;<=&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Greater than|<code>a&nbsp;>&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Greater than or equal|<code>a&nbsp;>=&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
 |Address of|`&a`|all non-constant types, functions|Not overloadable.|
 |Dereference|`a^`|pointers||
 |Function call|`a(b)`|functions||
