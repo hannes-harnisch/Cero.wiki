@@ -193,7 +193,7 @@ Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
 <td>2</td>
 <td colspan=2>
 
-Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br>`a ** b`
+Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br><code>a&nbsp;**&nbsp;b</code>
 
 </td>
 <td>right</td>
@@ -203,12 +203,12 @@ Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br>`a ** b`
 <td>3</td>
 <td>
 
-Multiplicative<br>`a * b` `a / b` `a % b`
+Multiplicative<br><code>a&nbsp;*&nbsp;b</code> <code>a&nbsp;/&nbsp;b</code> <code>a&nbsp;%&nbsp;b</code>
 
 </td>
 <td rowspan=2>
 
-Bitwise<br>`a & b` `a | b` `a ~ b`<br>`a << b` `a >> b`
+Bitwise<br><code>a&nbsp;&&nbsp;b</code> <code>a&nbsp;|&nbsp;b</code> <code>a&nbsp;~&nbsp;b</code><br><code>a&nbsp;<<&nbsp;b</code> <code>a&nbsp;>>&nbsp;b</code>
 
 </td>
 <td rowspan=2>left</td>
@@ -218,7 +218,7 @@ Bitwise<br>`a & b` `a | b` `a ~ b`<br>`a << b` `a >> b`
 <td>4</td>
 <td>
 
-Additive<br>`a + b` `a - b`
+Additive<br><code>a&nbsp;+&nbsp;b</code> <code>a&nbsp;-&nbsp;b</code>
 
 </td>
 </tr>
@@ -226,7 +226,7 @@ Additive<br>`a + b` `a - b`
 <td>5</td>
 <td colspan=2>
 
-Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a >= b`
+Comparison<br><code>a&nbsp;==&nbsp;b</code> <code>a&nbsp;!=&nbsp;b</code><br><code>a&nbsp;<&nbsp;b</code> <code>a&nbsp;<=&nbsp;b</code><br><code>a&nbsp;>&nbsp;b</code> <code>a&nbsp;>=&nbsp;b</code>
 
 </td>
 <td>none (see below)</td>
@@ -236,7 +236,7 @@ Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a >= b`
 <td>6</td>
 <td colspan=2>
 
-Logical<br>`a && b` `a || b`
+Logical<br><code>a&nbsp;&&&nbsp;b</code> <code>a&nbsp;||&nbsp;b</code>
 
 </td>
 <td>left</td>
@@ -246,7 +246,7 @@ Logical<br>`a && b` `a || b`
 <td>7</td>
 <td colspan=2>
 
-Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a %= b`<br>`a **= b`<br>`a &= b` `a |= b` `a ~= b`<br>`a <<= b` `a >>= b`<br>`a &&= b` `a \|\|= b`
+Assignment<br><code>a&nbsp;=&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code> <code>a&nbsp;-=&nbsp;b</code><br><code>a&nbsp;*=&nbsp;b</code> <code>a&nbsp;/=&nbsp;b</code> <code>a&nbsp;%=&nbsp;b</code><br><code>a&nbsp;**=&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code> <code>a&nbsp;|=&nbsp;b</code> <code>a&nbsp;~=&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code> <code>a&nbsp;>>=&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code> <code>a&nbsp;||=&nbsp;b</code>
 
 </td>
 <td>right</td>
