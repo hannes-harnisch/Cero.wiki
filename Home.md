@@ -1,7 +1,7 @@
 # 💠 Cero language design notes
 
 ## Built-in types
-All built-in types are distinct types, and not aliases of other built-in types. They are always accessible as global names, but are not keywords.
+All built-in types are distinct types, and not aliases of other built-in types. They are not keywords but always accessible as global names, unless noted otherwise.
 
 ### Integer types
 
@@ -35,9 +35,12 @@ All of these use two's complement.
 |`float32`|IEEE 754 binary32 format (8 exponent bits, 23 fraction bits)|
 |`float64`|IEEE 754 binary64 format (11 exponent bits, 52 fraction bits)|
 |`float128`|IEEE 754 binary128 format (15 exponent bits, 112 fraction bits)|
-|`bfloat16`|Brain 16-bit format (hardware support with ARMv8.6-A extensions and Intel AVX-512 BF16 extensions)|
-|`xfloat80`|x86 80-bit extended format (hardware support on x87)|
-|`dfloat128`|double-double arithmetic (hardware support on PowerPC)|
+
+These types must be imported:
+|---|---|
+|`BFloat16`|Brain 16-bit format (hardware support with ARMv8.6-A extensions and Intel AVX-512 BF16 extensions)|
+|`XFloat80`|x86 80-bit extended format (hardware support on x87)|
+|`DFloat128`|double-double arithmetic (hardware support on PowerPC)|
 
 ### Array types
 ### Vector types
@@ -57,7 +60,7 @@ It is probably unnecessary to give any special semantics to `^void`. It would be
 It could be useful to make pointer arithmetic on `^[]void` operate in units of 1. This would prevent a potential footgun in containers using pointer arithmetic for element count computations. This has precedent and seems to work fine in practice, since pointer-to-`void` arithmetic using a unit of 1 is provided by a GNU extension for C, seemingly without issues.
 
 ### `never`
-The bottom type that indicates that an operation never completes to produce a value. It is compatible with `[[noreturn]] void` from C and C++ for the purpose of return types. Because it is a bottom type, no objects of type `never` can ever be legally formed at runtime, which is ensured by the type system and tricking the compiler into breaking this guarantee would cause undefined behavior. However, it is still an object type and it is possible to declare variables and fields of type `never` and use it in other contexts where object declarations of otherwise normal types are accepted. They are just effectively unreachable. The representation of the `never` type is that of `void`: its size is 0 and its alignment is 1. A possible alternate name for it is `noreturn`.
+The bottom type that indicates that an operation never completes to produce a value. It is compatible with `[[noreturn]]` from C and C++ for the purpose of return types in function signatures. Because it is a bottom type, no objects of type `never` can ever be legally formed at runtime, which is ensured by the type system and tricking the compiler into breaking this guarantee would cause undefined behavior. However, it is still an object type and it is possible to declare variables and fields of type `never` and use it in other contexts where object declarations of otherwise normal types are accepted. They are just effectively unreachable. The representation of the `never` type is that of `void`: its size is 0 and its alignment is 1.
 
 Function call expressions calling a `never`-returning function, `break`, `continue`, `throw` and `return` expressions have this type. Because it is the bottom type, it coerces to any other type. Expressions of this type are useful because they can be used in place of expressions where any other type would be expected, for example:
 ```dart
@@ -143,8 +146,8 @@ Unless noted otherwise, operators marked as built-in for some category of types 
 |NOT|`~a`|integers, `bool`||
 |Left shift|`a << b`<br>`a <<= b`|integers||
 |Right shift|`a >> b`<br>`a >>= b`|integers||
-|Logical AND|`a && b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
-|Logical OR|`a \|\| b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
+|Logical AND|`a && b`<br>`a &&= b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
+|Logical OR|`a \|\| b`<br>`a \|\|= b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
 |Equal|`a == b`|all built-in types|Always returns `bool`.|
 |Not equal|`a != b`|all built-in types|Always returns `bool`.|
 |Less than|`a < b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
@@ -186,7 +189,7 @@ Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
 <td>2</td>
 <td colspan=2>
 
-Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`
+Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br>`a ** b`
 
 </td>
 <td>right</td>
@@ -239,7 +242,7 @@ Logical<br>`a && b` `a || b`
 <td>7</td>
 <td colspan=2>
 
-Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a %= b`<br>`a &= b` `a |= b` `a ~= b`<br>`a <<= b` `a >>= b`
+Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a %= b`<br>`a **= b`<br>`a &= b` `a |= b` `a ~= b`<br>`a <<= b` `a >>= b`<br>`a &&= b` `a \|\|= b`
 
 </td>
 <td>right</td>
