@@ -246,7 +246,7 @@ Logical<br><code>a&nbsp;&&&nbsp;b</code> <code>a&nbsp;||&nbsp;b</code>
 <td>7</td>
 <td colspan=2>
 
-Assignment<br><code>a&nbsp;=&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code> <code>a&nbsp;-=&nbsp;b</code><br><code>a&nbsp;*=&nbsp;b</code> <code>a&nbsp;/=&nbsp;b</code> <code>a&nbsp;%=&nbsp;b</code><br><code>a&nbsp;**=&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code> <code>a&nbsp;|=&nbsp;b</code> <code>a&nbsp;~=&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code> <code>a&nbsp;>>=&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code> <code>a&nbsp;||=&nbsp;b</code>
+Assignment<br><code>a&nbsp;=&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code> <code>a&nbsp;-=&nbsp;b</code><br><code>a&nbsp;*=&nbsp;b</code> <code>a&nbsp;/=&nbsp;b</code> <code>a&nbsp;%=&nbsp;b</code> <code>a&nbsp;**=&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code> <code>a&nbsp;|=&nbsp;b</code> <code>a&nbsp;~=&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code> <code>a&nbsp;>>=&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code> <code>a&nbsp;||=&nbsp;b</code>
 
 </td>
 <td>right</td>
