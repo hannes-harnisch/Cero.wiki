@@ -37,14 +37,18 @@ All of these use two's complement.
 |`float128`|IEEE 754 binary128 format (15 exponent bits, 112 fraction bits)|
 
 These types must be imported:
+|Types|Notes|
 |---|---|
 |`BFloat16`|Brain 16-bit format (hardware support with ARMv8.6-A extensions and Intel AVX-512 BF16 extensions)|
 |`XFloat80`|x86 80-bit extended format (hardware support on x87)|
 |`DFloat128`|double-double arithmetic (hardware support on PowerPC)|
 
 ### Array types
+
 ### Vector types
+
 ### Pointer types
+
 ### `bool`
 Type representing values that can only be `false` or `true`. Its size and alignment are 1. When used as the type of a bit field, its minimum bit size is 1. Can be cast to any integer type, in which case `false` becomes 0 and `true` becomes 1.
 
@@ -268,7 +272,7 @@ When comparison operators are associated with each other, like `a <op> b <op> c`
 
 Non-transitive comparison chains, such as `a < b > c`, `a == b > c` or `a != b != c`, will result in a syntax error, since they are less useful, less clear and likely to cause confusion or bugs due to falsely expecting some kind of transitive relation to hold. If parentheses are used in any of these cases, the special chaining behavior does not occur, so `(a == b) == c` is not the same as `a == b == c`. It will instead equality-compare the boolean result of comparing `a` and `b`, with `c`.
 
-Additionally, if an exponentiation operator is added to the language, associating unary `-` with `**` will also be a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
+Additionally, associating unary `-` with `**` will also be a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
 
 ## Comments
 ### Line comments
