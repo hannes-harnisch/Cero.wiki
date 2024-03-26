@@ -183,7 +183,7 @@ Combining operators that have no conventional precedence in mathematical notatio
 <td>1</td>
 <td colspan=2>
 
-Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
+Postfix<br>`a.`&nbsp;`a^`<br>`a(b)`&nbsp;`a[b]`<br>`a++`&nbsp;`a--`
 
 </td>
 <td>left</td>
@@ -193,7 +193,7 @@ Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
 <td>2</td>
 <td colspan=2>
 
-Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br><code>a&nbsp;**&nbsp;b</code>
+Prefix<br>`&a`<br>`-a`&nbsp;`~a`<br>`++a`&nbsp;`--a`<br><code>a&nbsp;**&nbsp;b</code>
 
 </td>
 <td>right</td>
@@ -203,12 +203,12 @@ Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br><code>a&nbsp;**&nbsp;b</code>
 <td>3</td>
 <td>
 
-Multiplicative<br><code>a&nbsp;*&nbsp;b</code> <code>a&nbsp;/&nbsp;b</code> <code>a&nbsp;%&nbsp;b</code>
+Multiplicative<br><code>a&nbsp;*&nbsp;b</code>&nbsp;<code>a&nbsp;/&nbsp;b</code>&nbsp;<code>a&nbsp;%&nbsp;b</code>
 
 </td>
 <td rowspan=2>
 
-Bitwise<br><code>a&nbsp;&&nbsp;b</code> <code>a&nbsp;|&nbsp;b</code> <code>a&nbsp;~&nbsp;b</code><br><code>a&nbsp;<<&nbsp;b</code> <code>a&nbsp;>>&nbsp;b</code>
+Bitwise<br><code>a&nbsp;&&nbsp;b</code>&nbsp;<code>a&nbsp;|&nbsp;b</code>&nbsp;<code>a&nbsp;~&nbsp;b</code><br><code>a&nbsp;<<&nbsp;b</code> <code>a&nbsp;>>&nbsp;b</code>
 
 </td>
 <td rowspan=2>left</td>
@@ -218,7 +218,7 @@ Bitwise<br><code>a&nbsp;&&nbsp;b</code> <code>a&nbsp;|&nbsp;b</code> <code>a&nbs
 <td>4</td>
 <td>
 
-Additive<br><code>a&nbsp;+&nbsp;b</code> <code>a&nbsp;-&nbsp;b</code>
+Additive<br><code>a&nbsp;+&nbsp;b</code>&nbsp;<code>a&nbsp;-&nbsp;b</code>
 
 </td>
 </tr>
@@ -226,7 +226,7 @@ Additive<br><code>a&nbsp;+&nbsp;b</code> <code>a&nbsp;-&nbsp;b</code>
 <td>5</td>
 <td colspan=2>
 
-Comparison<br><code>a&nbsp;==&nbsp;b</code> <code>a&nbsp;!=&nbsp;b</code><br><code>a&nbsp;<&nbsp;b</code> <code>a&nbsp;<=&nbsp;b</code><br><code>a&nbsp;>&nbsp;b</code> <code>a&nbsp;>=&nbsp;b</code>
+Comparison<br><code>a&nbsp;==&nbsp;b</code>&nbsp;<code>a&nbsp;!=&nbsp;b</code><br><code>a&nbsp;<&nbsp;b</code>&nbsp;<code>a&nbsp;<=&nbsp;b</code><br><code>a&nbsp;>&nbsp;b</code>&nbsp;<code>a&nbsp;>=&nbsp;b</code>
 
 </td>
 <td>none (see below)</td>
@@ -236,7 +236,7 @@ Comparison<br><code>a&nbsp;==&nbsp;b</code> <code>a&nbsp;!=&nbsp;b</code><br><co
 <td>6</td>
 <td colspan=2>
 
-Logical<br><code>a&nbsp;&&&nbsp;b</code> <code>a&nbsp;||&nbsp;b</code>
+Logical<br><code>a&nbsp;&&&nbsp;b</code>&nbsp;<code>a&nbsp;||&nbsp;b</code>
 
 </td>
 <td>left</td>
@@ -246,7 +246,7 @@ Logical<br><code>a&nbsp;&&&nbsp;b</code> <code>a&nbsp;||&nbsp;b</code>
 <td>7</td>
 <td colspan=2>
 
-Assignment<br><code>a&nbsp;=&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code> <code>a&nbsp;-=&nbsp;b</code><br><code>a&nbsp;*=&nbsp;b</code> <code>a&nbsp;/=&nbsp;b</code> <code>a&nbsp;%=&nbsp;b</code> <code>a&nbsp;**=&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code> <code>a&nbsp;|=&nbsp;b</code> <code>a&nbsp;~=&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code> <code>a&nbsp;>>=&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code> <code>a&nbsp;||=&nbsp;b</code>
+Assignment<br><code>a&nbsp;=&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code>&nbsp;<code>a&nbsp;-=&nbsp;b</code><br><code>a&nbsp;*=&nbsp;b</code>&nbsp;<code>a&nbsp;/=&nbsp;b</code>&nbsp;<code>a&nbsp;%=&nbsp;b</code>&nbsp;<code>a&nbsp;**=&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code>&nbsp;<code>a&nbsp;|=&nbsp;b</code>&nbsp;<code>a&nbsp;~=&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code>&nbsp;<code>a&nbsp;>>=&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code>&nbsp;<code>a&nbsp;||=&nbsp;b</code>
 
 </td>
 <td>right</td>
