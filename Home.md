@@ -165,7 +165,7 @@ Unless noted otherwise, operators marked as built-in for some category of types 
 |Member access|`a.b`|all types|Not overloadable.|
 
 ### Precedence
-Operator precedence should be intuitive and lead to obvious behavior. When operators have no conventionally agreed upon precedence in mathematical notation or are otherwise ambiguous, combining them will lead to syntax errors, as noted in the table below with footnotes. Those cases can be resolved by adding parentheses to explicitly specify the intent. Therefore, a user should never actually feel the need to consult the precedence table during programming.
+Operator precedence should be intuitive and lead to obvious behavior. When operators have no conventionally agreed upon precedence in mathematical notation or are otherwise ambiguous, combining them will lead to syntax errors as noted in the table below with footnotes. Those cases can be resolved by adding parentheses to explicitly specify the intent. This is intended to prevent pitfalls when combining operators that are not frequently combined with each other, and therefore a user should not feel the need to consult the precedence table while programming.
 
 <table>
 <thead>
@@ -246,7 +246,7 @@ Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a�
 </tbody>
 </table>
 
-<sup>(1)</sup>: Associating unary `-` with `**` is a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
+<sup>(1)</sup>: Associating unary `-` with `**` is a syntax error, since there is no accepted convention on whether `‑a**b` should mean `(‑a)**b` or `‑(a**b)`.
 
 <sup>(2)</sup>: A bitwise operator cannot be combined without parentheses with another arithmetic operator that isn't itself. For example, the binary `&` operator associates left with itself, so `a & b & c` is valid to write, but does not associate with other arithmetic operators. Therefore expressions like `a & b | c`, `a & b * c` or `a + b & c` result in a syntax error and require parentheses.
 
