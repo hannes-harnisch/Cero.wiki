@@ -192,7 +192,7 @@ Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
 Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br>`a ** b`
 
 </td>
-<td>right-to-left<sup><a href="#op1">(1)</a></sup></td>
+<td>right-to-left<sup>(1)</sup></td>
 </tr>
 <tr>
 <td>3</td>
@@ -206,7 +206,7 @@ Multiplicative<br>`a * b` `a / b` `a % b`
 Bitwise<br>`a & b` `a | b` `a ~ b`<br>`a << b` `a >> b`
 
 </td>
-<td rowspan=2>left-to-right<sup><a href="#op2">(2)</a></sup></td>
+<td rowspan=2>left-to-right<sup>(2)</sup></td>
 </tr>
 <tr>
 <td>4</td>
@@ -223,7 +223,7 @@ Additive<br>`a + b` `a - b`
 Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a >= b`
 
 </td>
-<td>left-to-right<sup><a href="#op3">(3)</a></sup></td>
+<td>left-to-right<sup>(3)</sup></td>
 </tr>
 <tr>
 <td>6</td>
@@ -232,7 +232,7 @@ Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a 
 Logical<br>`a && b` `a || b`
 
 </td>
-<td>left-to-right<sup><a href="#op4">(4)</a></sup></td>
+<td>left-to-right<sup>(4)</sup></td>
 </tr>
 <tr>
 <td>7</td>
@@ -246,11 +246,11 @@ Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a�
 </tbody>
 </table>
 
-<span id="op1">(1)</span>: Associating unary `-` with `**` is a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
+<sup>(1)</sup>: Associating unary `-` with `**` is a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
 
-(2): A bitwise operator cannot be combined without parentheses with another arithmetic operator that isn't itself. For example, the binary `&` operator associates left with itself, so `a & b & c` is valid to write, but does not associate with other arithmetic operators. Therefore expressions like `a & b | c`, `a & b * c` or `a + b & c` result in a syntax error and require parentheses.
+<sup>(2)</sup>: A bitwise operator cannot be combined without parentheses with another arithmetic operator that isn't itself. For example, the binary `&` operator associates left with itself, so `a & b & c` is valid to write, but does not associate with other arithmetic operators. Therefore expressions like `a & b | c`, `a & b * c` or `a + b & c` result in a syntax error and require parentheses.
 
-(3): When comparison operators are associated with each other, like `a <op> b <op> c`, they behave as `a <op> b && b <op> c`, except that operand `b` is only evaluated once. Only transitive comparison chains are allowed, meaning those where if `a <op> b` is true and `b <op> c` is true, it implies `a <op> c`. The transitive comparisons are:
+<sup>(3)</sup>: When comparison operators are associated with each other, like `a <op> b <op> c`, they behave as `a <op> b && b <op> c`, except that operand `b` is only evaluated once. Only transitive comparison chains are allowed, meaning those where if `a <op> b` is true and `b <op> c` is true, it implies `a <op> c`. The transitive comparisons are:
 <br>`a < b < c`
 <br>`a < b <= c`
 <br>`a <= b < c`
@@ -263,7 +263,7 @@ Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a�
 
 Non-transitive comparison chains, such as `a < b > c`, `a == b > c` or `a != b != c`, will result in a syntax error, since they are less useful, less clear and likely to cause confusion or bugs due to falsely expecting some kind of transitive relation to hold. If parentheses are used in any of these cases, the special chaining behavior does not occur, so `(a == b) == c` is not the same as `a == b == c`. It will instead equality-compare the boolean result of comparing `a` and `b`, with `c`.
 
-(4): Associating `&&` with `||` without parentheses is a syntax error, so `a && b && c` is valid to write, but `a && b || c` requires parentheses.
+<sup>(4)</sup>: Associating `&&` with `||` without parentheses is a syntax error, so `a && b && c` is valid to write, but `a && b || c` requires parentheses.
 
 ## Comments
 ### Line comments
