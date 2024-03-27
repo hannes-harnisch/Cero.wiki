@@ -133,31 +133,31 @@ treatAsSupertype(^UserImage userImage) -> ^Image {
 Unless noted otherwise, operators marked as built-in for some category of types will also be built-in for vectors of such types.
 |Name|Syntax|Built-in for|Notes|
 |---|---|---|---|
-|Assignment|<code>a&nbsp;=&nbsp;b</code>|all built-in types|Not overloadable.|
-|Addition|<code>a&nbsp;+&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code>|integers, floats, `^[]T`|May cause overflow for integers.|
-|Subtraction|<code>a&nbsp;-&nbsp;b</code><br><code>a&nbsp;-=&nbsp;b</code>|integers, floats, `^[]T`|May cause overflow for integers.|
+|Assignment|`a = b`|all built-in types|Not overloadable.|
+|Addition|`a + b`<br>`a += b`|integers, floats, `^[]T`|May cause overflow for integers.|
+|Subtraction|`a - b`<br>`a -= b`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Negation|`-a`|signed integers, floats|May cause overflow for integers.|
-|Multiplication|<code>a&nbsp;\*&nbsp;b</code><br><code>a&nbsp;\*=&nbsp;b</code>|integers, floats|May cause overflow for integers.|
-|Division|<code>a&nbsp;/&nbsp;b</code><br><code>a&nbsp;/=&nbsp;b</code>|integers, floats|May cause overflow for signed integers.<br>May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
-|Remainder|<code>a&nbsp;%&nbsp;b</code><br><code>a&nbsp;%=&nbsp;b</code>|integers, floats|May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
+|Multiplication|`a * b`<br>`a *= b`|integers, floats|May cause overflow for integers.|
+|Division|`a / b`<br>`a /= b`|integers, floats|May cause overflow for signed integers.<br>May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
+|Remainder|`a % b`<br>`a %= b`|integers, floats|May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
 |Pre-increment|`++a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Pre-decrement|`--a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Post-increment|`a++`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Post-decrement|`a--`|integers, floats, `^[]T`|May cause overflow for integers.|
-|Bitwise AND|<code>a&nbsp;&&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code>|integers, `bool`||
-|Bitwise OR|<code>a&nbsp;\|&nbsp;b</code><br><code>a&nbsp;\|=&nbsp;b</code>|integers, `bool`||
-|XOR|<code>a&nbsp;\~&nbsp;b</code><br><code>a&nbsp;\~=&nbsp;b</code>|integers, `bool`||
+|Bitwise AND|`a & b`<br>`a &= b`|integers, `bool`||
+|Bitwise OR|`a \| b`<br>`a \|= b`|integers, `bool`||
+|XOR|`a ~ b`<br>`a ~= b`|integers, `bool`||
 |NOT|`~a`|integers, `bool`||
-|Left shift|<code>a&nbsp;<<&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code>|integers||
-|Right shift|<code>a&nbsp;>>&nbsp;b</code><br><code>a&nbsp;>>=&nbsp;b</code>|integers||
-|Logical AND|<code>a&nbsp;&&&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code>|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
-|Logical OR|<code>a&nbsp;\|\|&nbsp;b</code><br><code>a&nbsp;\|\|=&nbsp;b</code>|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
-|Equal|<code>a&nbsp;==&nbsp;b</code>|all built-in types|Always returns `bool`.|
-|Not equal|<code>a&nbsp;!=&nbsp;b</code>|all built-in types|Always returns `bool`.|
-|Less than|<code>a&nbsp;<&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Less than or equal|<code>a&nbsp;<=&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Greater than|<code>a&nbsp;>&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
-|Greater than or equal|<code>a&nbsp;>=&nbsp;b</code>|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Left shift|`a << b`<br>`a <<= b`|integers||
+|Right shift|`a >> b`<br>`a >>= b`|integers||
+|Logical AND|`a && b`<br>`a &&= b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is true.|
+|Logical OR|`a \|\| b`<br>`a \|\|= b`|`bool`|Not overloadable.<br>Not available for `bool` vectors.<br>Only evaluates `b` if `a` is false.|
+|Equal|`a == b`|all built-in types|Always returns `bool`.|
+|Not equal|`a != b`|all built-in types|Always returns `bool`.|
+|Less than|`a < b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Less than or equal|`a <= b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Greater than|`a > b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
+|Greater than or equal|`a >= b`|integers, floats, `^[]T`|Always returns `bool`.<br>Not available for vectors.|
 |Address of|`&a`|all non-constant types, functions|Not overloadable.|
 |Dereference|`a^`|pointers||
 |Function call|`a(b)`|functions||
@@ -183,7 +183,7 @@ Combining operators that have no conventional precedence in mathematical notatio
 <td>1</td>
 <td colspan=2>
 
-Postfix<br>`a.`&nbsp;`a^`<br>`a(b)`&nbsp;`a[b]`<br>`a++`&nbsp;`a--`
+Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
 
 </td>
 <td>left</td>
@@ -193,7 +193,7 @@ Postfix<br>`a.`&nbsp;`a^`<br>`a(b)`&nbsp;`a[b]`<br>`a++`&nbsp;`a--`
 <td>2</td>
 <td colspan=2>
 
-Prefix<br>`&a`<br>`-a`&nbsp;`~a`<br>`++a`&nbsp;`--a`<br><code>a&nbsp;**&nbsp;b</code>
+Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br>`a ** b`
 
 </td>
 <td>right</td>
@@ -203,22 +203,22 @@ Prefix<br>`&a`<br>`-a`&nbsp;`~a`<br>`++a`&nbsp;`--a`<br><code>a&nbsp;**&nbsp;b</
 <td>3</td>
 <td>
 
-Multiplicative<br><code>a&nbsp;*&nbsp;b</code>&nbsp;<code>a&nbsp;/&nbsp;b</code>&nbsp;<code>a&nbsp;%&nbsp;b</code>
+Multiplicative<br>`a * b` `a / b` `a % b`
 
 </td>
 <td rowspan=2>
 
-Bitwise<br><code>a&nbsp;&&nbsp;b</code>&nbsp;<code>a&nbsp;|&nbsp;b</code>&nbsp;<code>a&nbsp;~&nbsp;b</code><br><code>a&nbsp;<<&nbsp;b</code> <code>a&nbsp;>>&nbsp;b</code>
+Bitwise<br>`a & b` `a | b` `a ~ b`<br>`a << b` `a >> b`
 
 </td>
 <td rowspan=2>left</td>
-<td rowspan=2>left (additive, multiplicative)<br>none (bitwise)</td>
+<td rowspan=2>left (non-bitwise)<br>none (bitwise)</td>
 </tr>
 <tr>
 <td>4</td>
 <td>
 
-Additive<br><code>a&nbsp;+&nbsp;b</code>&nbsp;<code>a&nbsp;-&nbsp;b</code>
+Additive<br>`a + b` `a - b`
 
 </td>
 </tr>
@@ -226,17 +226,17 @@ Additive<br><code>a&nbsp;+&nbsp;b</code>&nbsp;<code>a&nbsp;-&nbsp;b</code>
 <td>5</td>
 <td colspan=2>
 
-Comparison<br><code>a&nbsp;==&nbsp;b</code>&nbsp;<code>a&nbsp;!=&nbsp;b</code><br><code>a&nbsp;<&nbsp;b</code>&nbsp;<code>a&nbsp;<=&nbsp;b</code><br><code>a&nbsp;>&nbsp;b</code>&nbsp;<code>a&nbsp;>=&nbsp;b</code>
+Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a >= b`
 
 </td>
-<td>none (see below)</td>
-<td>none (see below)</td>
+<td>left</td>
+<td>left</td>
 </tr>
 <tr>
 <td>6</td>
 <td colspan=2>
 
-Logical<br><code>a&nbsp;&&&nbsp;b</code>&nbsp;<code>a&nbsp;||&nbsp;b</code>
+Logical<br>`a && b` `a || b`
 
 </td>
 <td>left</td>
@@ -246,7 +246,7 @@ Logical<br><code>a&nbsp;&&&nbsp;b</code>&nbsp;<code>a&nbsp;||&nbsp;b</code>
 <td>7</td>
 <td colspan=2>
 
-Assignment<br><code>a&nbsp;=&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code>&nbsp;<code>a&nbsp;-=&nbsp;b</code><br><code>a&nbsp;*=&nbsp;b</code>&nbsp;<code>a&nbsp;/=&nbsp;b</code>&nbsp;<code>a&nbsp;%=&nbsp;b</code>&nbsp;<code>a&nbsp;**=&nbsp;b</code><br><code>a&nbsp;&=&nbsp;b</code>&nbsp;<code>a&nbsp;|=&nbsp;b</code>&nbsp;<code>a&nbsp;~=&nbsp;b</code><br><code>a&nbsp;<<=&nbsp;b</code>&nbsp;<code>a&nbsp;>>=&nbsp;b</code><br><code>a&nbsp;&&=&nbsp;b</code>&nbsp;<code>a&nbsp;||=&nbsp;b</code>
+Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a %= b` `a **= b`<br>`a &= b` `a |= b` `a ~= b`<br>`a <<= b` `a >>= b`<br>`a &&= b` `a ||= b`
 
 </td>
 <td>right</td>
@@ -255,11 +255,11 @@ Assignment<br><code>a&nbsp;=&nbsp;b</code><br><code>a&nbsp;+=&nbsp;b</code>&nbsp
 </tbody>
 </table>
 
-Self-associativity means how the operator associates with itself, as in expressions that use the same operator. For example, the `+` operator associates left with itself, so `a + b + c` means the same thing as `(a + b) + c`.
+Self-associativity means how the operator associates with itself, as in expressions that use the same operator. For example, the `+` operator associates left with itself, so `a + b + c` means the same thing as `(a + b) + c`.
 
-Level associativity means how the operator associates with other operators from the same precedence level. For example, the binary `&` operator associates left with itself, so `a & b & c` is valid to write, but does not associate with other operators from the same precedence level, which includes all the arithmetic operators and bitwise operators. Therefore expressions like `a & b | c` or `a + b & c` result in a syntax error and require parentheses.
+Level associativity means how the operator associates with other operators from the same precedence level. For example, the binary `&` operator associates left with itself, so `a & b & c` is valid to write, but does not associate with other operators from the same precedence level, which includes all the arithmetic operators and bitwise operators. Therefore expressions like `a & b | c` or `a + b & c` result in a syntax error and require parentheses.
 
-When comparison operators are associated with each other, like `a <op> b <op> c`, they behave as `a <op> b && b <op> c`, except that operand `b` is only evaluated once. Only transitive comparison chains are allowed, meaning those where if `a <op> b` is true and `b <op> c` is true, it implies `a <op> c`. The transitive comparisons are:
+When comparison operators are associated with each other, like `a <op> b <op> c`, they behave as `a <op> b && b <op> c`, except that operand `b` is only evaluated once. Only transitive comparison chains are allowed, meaning those where if `a <op> b` is true and `b <op> c` is true, it implies `a <op> c`. The transitive comparisons are:
 <br>`a < b < c`
 <br>`a < b <= c`
 <br>`a <= b < c`
@@ -270,7 +270,7 @@ When comparison operators are associated with each other, like `a <op> b <op> c`
 <br>`a >= b > c`
 <br>`a >= b >= c`
 
-Non-transitive comparison chains, such as `a < b > c`, `a == b > c` or `a != b != c`, will result in a syntax error, since they are less useful, less clear and likely to cause confusion or bugs due to falsely expecting some kind of transitive relation to hold. If parentheses are used in any of these cases, the special chaining behavior does not occur, so `(a == b) == c` is not the same as `a == b == c`. It will instead equality-compare the boolean result of comparing `a` and `b`, with `c`.
+Non-transitive comparison chains, such as `a < b > c`, `a == b > c` or `a != b != c`, will result in a syntax error, since they are less useful, less clear and likely to cause confusion or bugs due to falsely expecting some kind of transitive relation to hold. If parentheses are used in any of these cases, the special chaining behavior does not occur, so `(a == b) == c` is not the same as `a == b == c`. It will instead equality-compare the boolean result of comparing `a` and `b`, with `c`.
 
 Additionally, associating unary `-` with `**` is a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
 
