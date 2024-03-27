@@ -165,17 +165,14 @@ Unless noted otherwise, operators marked as built-in for some category of types 
 |Member access|`a.b`|all types|Not overloadable.|
 
 ### Precedence
-Operator precedence should be intuitive and lead to obvious behavior. Even if the table below may look complicated, none of what it specifies should be surprising, so none of it should need to be memorized.
-
-Combining operators that have no conventional precedence in mathematical notation or are otherwise ambiguous will lead to syntax errors. Those can be solved by adding parentheses to explicitly specify the intent.
+Operator precedence should be intuitive and lead to obvious behavior. Combining operators that have no conventionally agreed upon precedence in mathematical notation or are otherwise ambiguous will lead to syntax errors, as noted in the table below with footnotes. Those cases can be resolved by adding parentheses to explicitly specify the intent. 
 
 <table>
 <thead>
 <tr>
 <th>Level</th>
 <th colspan=2>Operators</th>
-<th>Self-associativity</th>
-<th>Level associativity</th>
+<th>Associativity</th>
 </tr>
 </thead>
 <tbody>
@@ -186,8 +183,7 @@ Combining operators that have no conventional precedence in mathematical notatio
 Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
 
 </td>
-<td>left</td>
-<td>left</td>
+<td>left-to-right</td>
 </tr>
 <tr>
 <td>2</td>
@@ -196,8 +192,7 @@ Postfix<br>`a.` `a^`<br>`a(b)` `a[b]`<br>`a++` `a--`
 Prefix<br>`&a`<br>`-a` `~a`<br>`++a` `--a`<br>`a ** b`
 
 </td>
-<td>right</td>
-<td>right</td>
+<td>right-to-left<sup><a href="#op1">(1)</a></sup></td>
 </tr>
 <tr>
 <td>3</td>
@@ -211,8 +206,7 @@ Multiplicative<br>`a * b` `a / b` `a % b`
 Bitwise<br>`a & b` `a | b` `a ~ b`<br>`a << b` `a >> b`
 
 </td>
-<td rowspan=2>left</td>
-<td rowspan=2>left (non-bitwise)<br>none (bitwise)</td>
+<td rowspan=2>left-to-right<sup><a href="#op2">(2)</a></sup></td>
 </tr>
 <tr>
 <td>4</td>
@@ -229,8 +223,7 @@ Additive<br>`a + b` `a - b`
 Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a >= b`
 
 </td>
-<td>left</td>
-<td>left</td>
+<td>left-to-right<sup><a href="#op3">(3)</a></sup></td>
 </tr>
 <tr>
 <td>6</td>
@@ -239,8 +232,7 @@ Comparison<br>`a == b` `a != b`<br>`a < b` `a <= b`<br>`a > b` `a 
 Logical<br>`a && b` `a || b`
 
 </td>
-<td>left</td>
-<td>none</td>
+<td>left-to-right<sup><a href="#op4">(4)</a></sup></td>
 </tr>
 <tr>
 <td>7</td>
@@ -249,17 +241,16 @@ Logical<br>`a && b` `a || b`
 Assignment<br>`a = b`<br>`a += b` `a -= b`<br>`a *= b` `a /= b` `a %= b` `a **= b`<br>`a &= b` `a |= b` `a ~= b`<br>`a <<= b` `a >>= b`<br>`a &&= b` `a ||= b`
 
 </td>
-<td>right</td>
-<td>right</td>
+<td>right-to-left</td>
 </tr>
 </tbody>
 </table>
 
-Self-associativity means how the operator associates with itself, as in expressions that use the same operator. For example, the `+` operator associates left with itself, so `a + b + c` means the same thing as `(a + b) + c`.
+<span id="op1">(1)</span>: Associating unary `-` with `**` is a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
 
-Level associativity means how the operator associates with other operators from the same precedence level. For example, the binary `&` operator associates left with itself, so `a & b & c` is valid to write, but does not associate with other operators from the same precedence level, which includes all the arithmetic operators and bitwise operators. Therefore expressions like `a & b | c` or `a + b & c` result in a syntax error and require parentheses.
+(2): A bitwise operator cannot be combined without parentheses with another arithmetic operator that isn't itself. For example, the binary `&` operator associates left with itself, so `a & b & c` is valid to write, but does not associate with other arithmetic operators. Therefore expressions like `a & b | c`, `a & b * c` or `a + b & c` result in a syntax error and require parentheses.
 
-When comparison operators are associated with each other, like `a <op> b <op> c`, they behave as `a <op> b && b <op> c`, except that operand `b` is only evaluated once. Only transitive comparison chains are allowed, meaning those where if `a <op> b` is true and `b <op> c` is true, it implies `a <op> c`. The transitive comparisons are:
+(3): When comparison operators are associated with each other, like `a <op> b <op> c`, they behave as `a <op> b && b <op> c`, except that operand `b` is only evaluated once. Only transitive comparison chains are allowed, meaning those where if `a <op> b` is true and `b <op> c` is true, it implies `a <op> c`. The transitive comparisons are:
 <br>`a < b < c`
 <br>`a < b <= c`
 <br>`a <= b < c`
@@ -272,7 +263,7 @@ When comparison operators are associated with each other, like `a <op> b <op>
 
 Non-transitive comparison chains, such as `a < b > c`, `a == b > c` or `a != b != c`, will result in a syntax error, since they are less useful, less clear and likely to cause confusion or bugs due to falsely expecting some kind of transitive relation to hold. If parentheses are used in any of these cases, the special chaining behavior does not occur, so `(a == b) == c` is not the same as `a == b == c`. It will instead equality-compare the boolean result of comparing `a` and `b`, with `c`.
 
-Additionally, associating unary `-` with `**` is a syntax error, since there is no accepted convention on whether `-a**b` should mean `(-a)**b` or `-(a**b)`.
+(4): Associating `&&` with `||` without parentheses is a syntax error, so `a && b && c` is valid to write, but `a && b || c` requires parentheses.
 
 ## Comments
 ### Line comments
