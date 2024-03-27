@@ -140,6 +140,7 @@ Unless noted otherwise, operators marked as built-in for some category of types 
 |Multiplication|`a * b`<br>`a *= b`|integers, floats|May cause overflow for integers.|
 |Division|`a / b`<br>`a /= b`|integers, floats|May cause overflow for signed integers.<br>May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
 |Remainder|`a % b`<br>`a %= b`|integers, floats|May cause division-by-zero for integers.<br>May cause division-by-zero for floats in fast-float mode|
+|Exponentiation|`a ** b`<br>`a **= b`|integers, floats|May cause overflow for integers.|
 |Pre-increment|`++a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Pre-decrement|`--a`|integers, floats, `^[]T`|May cause overflow for integers.|
 |Post-increment|`a++`|integers, floats, `^[]T`|May cause overflow for integers.|
