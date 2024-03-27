@@ -165,7 +165,7 @@ Unless noted otherwise, operators marked as built-in for some category of types 
 |Member access|`a.b`|all types|Not overloadable.|
 
 ### Precedence
-Operator precedence should be intuitive and lead to obvious behavior. Combining operators that have no conventionally agreed upon precedence in mathematical notation or are otherwise ambiguous will lead to syntax errors, as noted in the table below with footnotes. Those cases can be resolved by adding parentheses to explicitly specify the intent. 
+Operator precedence should be intuitive and lead to obvious behavior. When operators have no conventionally agreed upon precedence in mathematical notation or are otherwise ambiguous, combining them will lead to syntax errors, as noted in the table below with footnotes. Those cases can be resolved by adding parentheses to explicitly specify the intent. Therefore, a user should never actually feel the need to consult the precedence table during programming.
 
 <table>
 <thead>
